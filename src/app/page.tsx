@@ -1,19 +1,21 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
-import { ArrowRight, Gift } from "lucide-react";
+import { ArrowRight, Gift, Menu } from "lucide-react";
 import Logo from "@/components/logo";
 import { getSpecials } from "@/lib/data";
 import Recommendations from "@/components/home/recommendations";
 import Link from "next/link";
+import DailySpecialSidebar from "@/components/home/daily-special-sidebar";
 
 export default function Home() {
   const specials = getSpecials();
 
   return (
     <div className="flex flex-col">
-      <header className="p-6 pb-4">
+      <header className="p-6 pb-4 flex justify-between items-center">
         <Logo />
+        <DailySpecialSidebar />
       </header>
 
       <div className="p-6 pt-0 space-y-8">

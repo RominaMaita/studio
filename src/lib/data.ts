@@ -11,6 +11,7 @@ export interface Product {
     options: string[];
   }[];
   isSpecial?: boolean;
+  day?: string; // e.g., 'Lunes', 'Martes'
 }
 
 export interface Order {
@@ -43,6 +44,7 @@ const products: Product[] = [
       { label: 'Leche', options: ['Entera', 'Avena', 'Almendra'] }
     ],
     isSpecial: true,
+    day: 'Lunes',
   },
   {
     id: 'c2',
@@ -54,7 +56,9 @@ const products: Product[] = [
     ingredients: ['Café Espresso'],
      customization: [
       { label: 'Tipo', options: ['Simple', 'Doble'] },
-    ]
+    ],
+    isSpecial: true,
+    day: 'Miércoles',
   },
   {
     id: 'c3',
@@ -80,7 +84,9 @@ const products: Product[] = [
      customization: [
       { label: 'Tamaño', options: ['Mediano', 'Grande'] },
       { label: 'Toque dulce', options: ['Sin endulzar', 'Vainilla', 'Caramelo'] }
-    ]
+    ],
+    isSpecial: true,
+    day: 'Viernes',
   },
   {
     id: 'p1',
@@ -91,6 +97,7 @@ const products: Product[] = [
     image: 'https://placehold.co/400x400.png',
     ingredients: ['Harina de trigo', 'Mantequilla', 'Levadura', 'Azúcar', 'Sal'],
     isSpecial: true,
+    day: 'Martes',
   },
   {
     id: 'p2',
@@ -108,7 +115,9 @@ const products: Product[] = [
     price: 2.50,
     category: 'Pastries',
     image: 'https://placehold.co/400x400.png',
-    ingredients: ['Harina', 'Mantequilla', 'Azúcar moreno', 'Chips de chocolate']
+    ingredients: ['Harina', 'Mantequilla', 'Azúcar moreno', 'Chips de chocolate'],
+    isSpecial: true,
+    day: 'Jueves',
   },
   {
     id: 'p4',
@@ -163,8 +172,33 @@ export const getProductById = (id: string) => {
 }
 
 export const getSpecials = () => {
-  return products.filter(p => p.isSpecial);
+    const dayOfWeek = new Intl.DateTimeFormat('es-ES', { weekday: 'long' }).format(new Date());
+    const specials = products.filter(p => p.isSpecial && p.day?.toLowerCase() === dayOfWeek.toLowerCase());
+    if (specials.length > 0) {
+        return specials;
+    }
+    // Fallback to any special if none for today
+    return products.filter(p => p.isSpecial);
 }
+
+export const getDailySpecials = () => {
+  const dayOfWeek = new Intl.DateTimeFormat('es-ES', { weekday: 'long' }).format(new Date());
+  let specials = products.filter(p => p.isSpecial && p.day && p.day.toLowerCase() === dayOfWeek.toLowerCase());
+  
+  if (specials.length === 0) {
+    // If no special for today, return a random one for weekends, or all for weekdays
+    const date = new Date();
+    const day = date.getDay(); // Sunday = 0, Saturday = 6
+    if (day === 0 || day === 6) {
+        const allSpecials = products.filter(p => p.isSpecial);
+        return allSpecials.length > 0 ? [allSpecials[Math.floor(Math.random() * allSpecials.length)]] : [];
+    }
+    specials = products.filter(p => p.isSpecial && p.day);
+  }
+
+  return specials;
+}
+
 
 export const getUser = () => {
   return user;
