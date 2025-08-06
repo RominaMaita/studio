@@ -1,5 +1,5 @@
-# Firebase Studio
+# AURA Cafe Companion
 
-This is a NextJS starter in Firebase Studio.
+This is a Next.js application for Café AURA, a specialty coffee shop. It provides users with a digital menu, personalized recommendations, and a profile to manage their preferences and order history.
 
-To get started, take a look at src/app/page.tsx.
+Built with Next.js, TypeScript, Tailwind CSS, and Genkit for AI-powered features.
